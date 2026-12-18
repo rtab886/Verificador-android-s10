@@ -1,37 +1,47 @@
-# Verificador Android - Galaxy S10 Plus
+# Verificador Android — Galaxy S10 Plus
 
-Este repositório contém um script `.bat` para Windows que ajuda a verificar se o sistema Android instalado em um **Samsung Galaxy S10 Plus** é original ou se foi modificado (root, Magisk, bootloader desbloqueado, etc.).
+Este repositório foi criado para documentar verificações de integridade de um
+Samsung Galaxy S10 Plus usando o Android Debug Bridge (ADB).
 
-## 🔍 O que o script verifica
+## Estado atual
 
-- Estado do bootloader (`verifiedbootstate`)
-- Root ativo (`su`)
-- Presença de Magisk (`/sbin/magisk`)
-- Modo SELinux (`Enforcing` ou `Permissive`)
-- Fingerprint do sistema (para identificar ROMs modificadas)
+O script de verificação foi removido da branch principal.
 
-## ⚙️ Requisitos
+A versão antiga executava o comando `adb` sem definir o caminho absoluto do
+executável. Em determinadas configurações do Windows, isso poderia permitir que
+um `adb.exe` não confiável fosse encontrado antes do ADB legítimo do Android SDK.
 
-- Um PC com Windows
-- [ADB (Android Debug Bridge)](https://developer.android.com/tools/releases/platform-tools) instalado
-- Depuração USB ativada no Galaxy S10 Plus
-- Cabo USB conectado
+Por esse motivo, o script não deve ser executado a partir de cópias antigas,
+downloads ou commits anteriores deste repositório.
 
-## 🧪 Como usar
+## O que era verificado
 
-1. Baixe o script [`verificar_android.bat`](verificar_android.bat)
-2. Coloque-o na mesma pasta do `adb.exe`
-3. Execute o script com **duplo clique**
-4. Siga as instruções na tela para interpretar os resultados
+A versão anterior tentava consultar, por meio do ADB:
 
-## 📦 ZIP opcional
+- estado do Verified Boot;
+- presença do comando `su`;
+- modo do SELinux;
+- arquivos relacionados ao Magisk;
+- fingerprint da compilação do Android.
 
-Você pode compactar o arquivo `.bat` como `verificador-android.zip` para facilitar o envio ou distribuição.
+Essas consultas não são, sozinhas, uma prova definitiva de que o dispositivo é
+original ou está íntegro. Um sistema modificado pode falsificar ou controlar
+respostas obtidas pelo ADB.
 
-## 🛡️ Importante
+## Situação do projeto
 
-Este script **não altera nenhum dado do dispositivo**, apenas consulta informações de leitura via ADB. Funciona **sem root**.
+O verificador está em revisão. Uma nova versão só deverá ser publicada depois
+de:
 
----
+- localizar o ADB por um caminho confiável;
+- validar o executável antes de utilizá-lo;
+- evitar a execução de programas encontrados aleatoriamente no `PATH`;
+- tratar corretamente erros de conexão e permissões;
+- explicar as limitações dos resultados apresentados.
+
+## Histórico
+
+O script removido continua disponível no histórico do Git para fins de
+referência, mas não faz parte da versão atual do projeto.
 
 Criado por [@rtab886](https://github.com/rtab886) · Licença MIT
